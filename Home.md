@@ -7,105 +7,116 @@
 - Write XML
 - Read Avro, convert to Map
 
-## 2. Processing Models
+## 2. Bit of Background
 
-### 2.1 Tree Model (JsonNode)
-### 2.2 POJOs (data-binding / mapping)
-### 2.3 Streaming
-### 2.4 "Untyped" Java objects (Lists, Maps)
+- Start as streaming JSON parser, generator, similar to Stax for Java + XML
+- Add Tree Model, Data-binding
+- Extensibility, Configurability, customizability -> datatype modules, JAX-RS provider
+- Beyond JSON -> dataformat modules
 
-## 3. Main API Objects
+## 3. Processing Models
 
-### 3.1 Databinding: ObjectMapper and Friends
+### 3.1 Tree Model (JsonNode)
+### 3.2 POJOs (data-binding / mapping)
+### 3.3 Streaming
+### 3.4 "Untyped" Java objects (Lists, Maps)
 
-#### 3.1.1 ObjectMapper
+## 4. Main API Objects
+
+### 4.1 Databinding: ObjectMapper and Friends
+
+#### 4.1.1 ObjectMapper
 
 - PropertyNamingStrategy?
 
-#### 3.1.2 ObjectReader, related
+#### 4.1.2 ObjectReader, related
 
 - MappingIterator
 
-#### 3.1.3 ObjectWriter, related
+#### 4.1.3 ObjectWriter, related
 
 - SequenceWriter
 
-#### 3.1.4 JavaType
+#### 4.1.4 JavaType
 
 - TypeFactory
 - TypeReference
 
-### 3.2 Streaming API: JsonFactory and Friends
+### 4.2 Streaming API: JsonFactory and Friends
 
-#### 3.2.1 JsonFactory
-#### 3.2.2 JsonParser
-#### 3.2.3 JsonGenerator
-#### 3.2.4 Delegates: JsonParserDelegate, JsonGeneratorDelegate
-#### 3.2.5 FormatSchema
-#### 3.2.6 PrettyPrinter
-#### 3.2.7 JsonPointer
+#### 4.2.1 JsonFactory
+#### 4.2.2 JsonParser
+#### 4.2.3 JsonGenerator
+#### 4.2.4 Delegates: JsonParserDelegate, JsonGeneratorDelegate
+#### 4.2.5 FormatSchema
+#### 4.2.6 PrettyPrinter
+#### 4.2.7 JsonPointer
 
-### 3.3 Context objects
+### 4.3 Context objects
 
-#### 3.3.1 DeserializationContext
+#### 4.3.1 DeserializationContext
 
-#### 3.3.2 SerializerProvider
+#### 4.3.2 SerializerProvider
 
-#### 3.3.3 JsonStreamContext
+#### 4.3.3 JsonStreamContext
 
 Access to current type, parent context, current mapped value
 
-#### 3.3.4 ObjectCodec
+#### 4.3.4 ObjectCodec
 
 Barebones interface for callbacks to ObjectMapper, -Reader and -Writer
 
-### 3.4 Misc other
+### 4.4 Misc other
 
 - TokenBuffer for efficient buffering, used internally for buffering, conversions
 
-## 4. Annotation-based Configuration
+## 5. Annotation-based Configuration
 
 Mostly for databinding.
 
+### 5.x Alternative `AnnotationIntrospector`s
 
-## 5. Configuration: on/off Features
+### 5.x Mix-in annotations
 
-### 5.1 Data-binding features
 
-#### 5.1.1 MapperFeature
-#### 5.1.2 DeserializationFeature
-#### 5.1.3 SerializationFeature
+## 6. Configuration: on/off Features
 
-### 5.2 Streaming features
+### 6.1 Data-binding features
 
-#### 5.2.1 JsonFactory.Feature
-#### 5.2.2 JsonParser.Feature
-#### 5.2.3 JsonGenerator.Feature
-#### 5.2.4 FormatFeature
+#### 6.1.1 MapperFeature
+#### 6.1.2 DeserializationFeature
+#### 6.1.3 SerializationFeature
 
-## 6. Configuration: Other
+### 6.2 Streaming features
 
-### 6.1 ObjectMapper configuration
-### 6.2 ObjectReader configuration
-### 6.3 ObjectWriter configuration
-### 6.4 Configuration by Module
-### 6.5 FormatSchema
+#### 6.2.1 JsonFactory.Feature
+#### 6.2.2 JsonParser.Feature
+#### 6.2.3 JsonGenerator.Feature
+#### 6.2.4 FormatFeature
+
+## 7. Configuration: Other
+
+### 7.1 ObjectMapper configuration
+### 7.2 ObjectReader configuration
+### 7.3 ObjectWriter configuration
+### 7.4 Configuration by Module
+### 7.5 FormatSchema
 
 - Forward ref to data formats
 
-### 7. Advanced Features
+### 8. Advanced Features
 
-#### 7.1 Polymorphic type handling
+#### 8.1 Polymorphic type handling
 
 - Annotations (@JsonTypeInfo)
 - Default typing
 
-#### 7.2 Object identity handling (Cyclic data structures)
+#### 8.2 Object identity handling (Cyclic data structures)
 
 
-## 8. Custom Handlers
+## 9. Custom Handlers
 
-### 8.1 Databinding, common
+### 9.1 Databinding, common
 
 - PropertyNamingStrategy (back-ref?)
 - Mix-Ins
@@ -116,25 +127,25 @@ Mostly for databinding.
    - TimeZone
    - Visibility
 
-### 8.2 Deserialization
+### 9.2 Deserialization
 
-#### 8.2.1 Custom deserializers
-#### 8.2.2 Value instantiators
-#### 8.2.3 Value injections
+#### 9.2.1 Custom deserializers
+#### 9.2.2 Value instantiators
+#### 9.2.3 Value injections
 
-### 8.3 Serialization
+### 9.3 Serialization
 
-#### 8.3.1 Custom Serializers
-#### 8.3.2 Value instantiators
-#### 8.3.3 Filtering
+#### 9.3.1 Custom Serializers
+#### 9.3.2 Value instantiators
+#### 9.3.3 Filtering
 
-### 8.4 Streaming parsing
+### 9.4 Streaming parsing
 
 NOTE: most configurable via ObjectMapper, ObjectReader
 
 - FormatFeatures too
 
-### 8.5 Streaming generation
+### 9.5 Streaming generation
 
 NOTE: most configurable via ObjectMapper, ObjectWriter
 
@@ -142,23 +153,23 @@ NOTE: most configurable via ObjectMapper, ObjectWriter
 - PrettyPrinter
 - FormatFeatures too
 
-### 8.5 Tree handling
+### 9.6 Tree handling
 
 - JsonNodeFactory
 - Comparators?
 
-### 9. Extensions
+### 10. Extensions
 
-#### 9.1 Datatype modules
+#### 10.1 Datatype modules
 
-#### 9.2 Dataformat extensions
+#### 10.2 Dataformat extensions
 
-#### 9.3 JAX-RS providers
+#### 10.3 JAX-RS providers
 
-#### 9.4 JVM Language Support
+#### 10.4 JVM Language Support
 
 - Scala, Kotlin
 
-#### 9.5 Other extensions
+#### 10.5 Other extensions
 
 - Afterburner, Mr. Bean, JAXB Annotations
