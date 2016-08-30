@@ -49,7 +49,7 @@ For now let's just have an overview how each is done; code is almost identical.
 
 (*) fear not; we shall in [Chapter X]
 
-#### Read JSON as POJO
+### Read JSON as POJO
 
 If we want to read JSON as a POJO, we need to have a Java class definition.
 Simplest one would look like so (*):
@@ -98,7 +98,7 @@ int postalCode = user.address.postalCode;
 
 (*) but you can do it in much more elaborate way too; add getters/setters -- here we focus on brevity and clarity
 
-#### Read JSON as simple `Map`
+### Read JSON as simple `Map`
 
 If you want to avoid having to create matching class structure (or if the data does not appear to have
 regular structure to model) you may instead want to read JSON as basic `java.util.Map`:
@@ -119,7 +119,7 @@ int postalCode = ((Number) address.get("postalCode")).intValue();
 This requires much more casting, and for robust code `null` checks; otherwise there is nothing very complex
 about this approach.
 
-#### Read JSON as `JsonNode`
+### Read JSON as `JsonNode`
 
 The third approach; and one that many other JSON libraries expose as their only one, is to read JSON 
 into library-specific Node/Tree model. With Jackson this means `JsonNode`:
@@ -140,3 +140,26 @@ int postalCode = userNode.path("address").path("postalCode").asInt();
 ```
 
 but with less need for casts or checks: we'll get more into details later on; but for now it is enough to know that `path()` NEVER returns `null` and de-referencing of values is safe(r).
+
+### Read from... ?
+
+While previous examples assumed you are reading JSON from a `File`, this is just one of many possibilities.
+Most commonly used input sources are directly supported with overloaded methods; for example:
+
+```java
+User user = mapper.readValue(new URL("http://foo.bar/stuff.json", User.class); // from URL
+int[] numbers = mapper.readValue("[ 1, 2, 3 ]", int[].class); // from literal JSON String
+InputStream in = ... ;
+byte[] buffered = ... ; // read from external source, or cached or...
+
+User user2 = mapper.readValue(in, User.class); // uses char auto-detection, defaulting to UTF-8
+user2 = mapper.readValue(new InputStreamReader(in, "ISO-8859-1"), User.class); // if knonw to be Latin-1
+User user3 = mapper.readValue(buffered, User.class);
+
+DataInput chunky = ....; // by Hadoop, for example
+User user4 = mapper.readValue(chunky, User.class);
+```
+
+You may notice a pattern there, really. And if the specific input source type is not directly supported you can (and need to) map it into one of canonical input source types: `java.io.InputStream` (preferred) or `java.io.Reader`.
+
+
