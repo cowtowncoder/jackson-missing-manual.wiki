@@ -65,14 +65,82 @@ after which you can access values via `Map` API:
 
 ```java
 String firstName = (String) map.get("firstName");
-Map<String,Object> phone = (Map<String,Object> map.get("phoneNumber");
-int postalCode = ((Number) phone.get("number")).intValue();
+Map<String,Object> address = (Map<String,Object> map.get("streetAddress");
+int postalCode = ((Number) address.get("postalCode")).intValue();
 ```
 
 #### Read JSON as POJO
 
+If we want to read JSON as a POJO, we need to have a Java class definition.
+Simplest one would look like so (*):
+
+```java
+public class User {
+  public String firstName, lastName;
+  public int age;
+  public Address address;
+  public List<Phone> phoneNumber;
+  public Gender gender;
+}
+
+public class Address {
+  public String streetAddress;
+  public String city;
+  public State state;
+  public int postalCode;
+}
+public enum State {
+   NY, WA; // and probably all the rest....
+}
+public class Phone {
+  public String type;
+  public String number;
+}
+public class Gender {
+  public String type;
+}
+```
+
+and code to read JSON in would be:
+
+```java
+// presuming we have `mapper` available:
+User user = mapper.readValue(new File("stuff.json"), User.class);
+```
+
+and access just like any other Java objects:
+
+```java
+String firstName = user.firstName;
+// or, if you had getter:
+// String firstName = user.getFirstName()
+int postalCode = user.address.postalCode;
+```
+
+which is bit simpler than with `Map`, after actually creating the class structure if it did not exist.
+
+(*) but you can do it in much more elaborate way too; add getters/setters -- here we focus on brevity and clarity
+
 #### Read JSON as `JsonNode`
 
+And the last way is not very different:
+
+```java
+// presuming we have `mapper` available:
+JsonNode userNode = mapper.readTree(new File("stuff.json"));
+```
+
+with access more similar to `Map` case:
+
+```java
+String firstName = userNode.get("firstName").asText();
+Map<String,Object> address = (Map<String,Object> map.get("streetAddress");
+int postalCode = userNode.path("address").path("postalCode").asInt();
+// or, with JsonPointer (spoiler alert!)
+// int postalCode = userNode.at("/address/postalCode").asInt();
+```
+
+#### Read JSON as POJO
 
 Having 
 
