@@ -7,14 +7,12 @@
 This document (book, wiki page) tries to be the manual you always needed to learn how to make effective use of the tool set known as Jackson Data Processor (*). Due to sheer size of the tool set and problem space it can be used on, manual
 will fall on wide-but-not-super-deep category: this is by design. I try to cover things in enough depth to get you started; and will try not to over-simplify concepts, but at some point it may be necessary dig in alternative documentation -- this is not The Exhaustive and Detailed Reference Manual.
 
-Having 
+* [Intro: Reading JSON](Chapter-Intro-Read-JSON)
+* [Intro: Writing JSON](Chapter-Intro-Write-JSON)
+* [Intro: Convert Values](Chapter-Intro-ConvertValue)
+* [Intro: Beyond JSON](Chapter-Intro-Beyond-JSON)
 
-- Read, write JSON, from File, into File, as text, byte[], convert to Map
-- Read JSON as JsonNode, use JsonPointer
-- Write XML
-- Read Avro, convert to Map
-
-(*) need "Jackson JSON parser"
+(*) nee "Jackson JSON parser"
 
 ## 2. Bit of Background
 
