@@ -28,11 +28,41 @@ Mapping itself is direct and based on properties similar to when reading: `publi
 
 (*) or a sequence of Objects, as we shall see in a later chapter
 
+### Directly generating JSON
+
+Another alternative is to use a lower-level API -- so-called "Streaming generator" (*), where you will directly specify JSON tokens to write. This is actually what higher level functionality (described above) also uses: for actual encoding of data, accessed from POJOs, streaming generator is always used (**).
+
+Creation of the generator is bit more involved, but otherwise code is pretty simple:
+
+```java
+File resultFile = new File("stuff.json");
+JsonGenerator gen = mapper.getFactory().createGenerator(file, JsonEncoding.UTF8);
+gen.writeStartObject();
+gen.writeStringField("message", "Hello world!");
+gen.writeEndObject();
+gen.close();
+```
+
+and this example would produce JSON
+
+```json
+{"message":"Hello world!"}
+```
+
+in File `stuff.json`.
+
+The main drawback of this approach is simply amount of code you end up writing when writing larger
+sets of data.
+
+(*) we shall have much more to say about Streaming API in [Chapter X]
+(**) while we talk about JSON generator in this case, generators exist for other formats as well; more on this in [Chapter X]
+
 ### Write as ... ?
 
-Although examples above produced a Java `String` that contains JSON to write, it is more common that what you really want is to write JSON into a `File` or send it over the network as a response or a request.
-Most commonly needed output targets are directly supported, similar to how many input sources are supported.
-Here are some simple examples:
+Beyond writing JSON into a `File`, or as a `String`, Jackson directly supports other targets as well;
+similar to how many input sources are supported.
+
+Here are examples of alternate targets:
 
 ```java
 User user = new User(...);
