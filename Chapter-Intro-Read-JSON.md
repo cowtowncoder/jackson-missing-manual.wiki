@@ -1,9 +1,8 @@
 ## Jackson Manual: Introduction - Read JSON
 
-Still by far the most common use case for Jackson tool set is that of reading [JSON])(https://en.wikipedia.org/wiki/JSON)
+By far the most common use case for Jackson tool set is that of reading [JSON](https://en.wikipedia.org/wiki/JSON)
 encoded data into something that can be processed by Java (*) code.
-
-Let's start with a simple JSON document; this one from [Wikipedia](https://en.wikipedia.org/wiki/JSON#Samples):
+Let's start with a simple JSON document, this one from [Wikipedia](https://en.wikipedia.org/wiki/JSON#Samples):
 
 ```json
 {
@@ -32,20 +31,23 @@ Let's start with a simple JSON document; this one from [Wikipedia](https://en.wi
 }
 ```
 
+and see how you can read it in Java using Jackson.
+
 (*) and other JVM languages like [Scala](https://en.wikipedia.org/wiki/Scala_(programming_language)), [Kotlin](https://en.wikipedia.org/wiki/Kotlin_(programming_language)) -- but more on these later on!
 
 ### Read as... ?
 
-With some JSON libraries you only have a single way to deal with such content from Java; results
-will be given you in one specific form. But with Jackson you have a choice of multiple "processing models":
-without yet going into full detail (*), we have 3 immediate possibilities:
+Some JSON libraries only have one way to deal with such content from Java, and results
+will be given you in that one specific form.
+But with Jackson you have a choice of multiple "processing models":
+without yet going into full detail (*), we have 3 common alternatives:
 
 * Read as "Plain Old Java Object" ("POJO", sometimes referred to as "Java Bean"): class defined by you, with settable/gettable properties or public fields
 * Read as Java `Map`, where property values are "simple" types like `java.lang.Number`, `java.lang.String`, `java.lang.Boolean`, `java.util.Map` and `java.util.List`.
 * Read as Jackson-specific data node, `JsonNode`s (known as "Tree Model" in Jackson documentation; or as `Document`s or even `DOM` in some other articles)
 
 All models have their benefits and drawbacks and some developers prefer one approach over others.
-For now let's just have an overview how each is done; code is almost identical.
+For now let's just have an overview of each approach and see how code compares.
 
 (*) fear not; we shall in [Chapter X]
 
