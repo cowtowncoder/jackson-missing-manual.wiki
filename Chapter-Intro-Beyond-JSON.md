@@ -37,4 +37,46 @@ Code to write out XML in same format is left (for now!) as an exercise to the re
 
 ### Writing CSV
 
+CSV as a format needs little bit more work than JSON or XML because of its nature: it is a positional tabular data format. To map data between CSV dataset and Java Objects, there is need to Map contents of columns (identified by column number) to logical names of properties (*).
+This mapping is specified by defining a `CsvSchema` (which is a subtype of `FormatSchema`, instances
+of which are used with all schema-based formats): for now we can think of `CsvSchema` as a simple
+mapping form logical property names to and from column position (index), needed for databinding.
 
+So to write a CSV file we could use code like
+
+```java
+CsvSchema schema = CsvSchema.builder()
+  .addColumn("x")
+  .addColumn("y")
+  .addColumn("z")
+  .setUseHeader(true) // yes, write header line
+  .setColumnSeparator(',') // this is the default so could leave out
+  .build();
+CsvMapper csvMapper = new CsvMapper();
+SequenceWriter w = csvMapper.writerFor(Point.class)
+  .writeValues(new File("data.csv"));
+w.write(new Point(1, 0, 2));
+w.write(new Point(2, 1, 3));
+w.write(new Point(0, 3, 1));
+w.close();
+```
+
+and we would get file `data.csv` with contents like:
+
+```
+x,y,z
+1,0,2
+2,1,3
+0,3,1
+```
+
+And for sake of completeness, we could even just read the contents back in like so:
+
+```java
+List<Point> points = csvMapper
+  .readerFor(Point.class)
+  .readValues(new File("data.csv"))
+  .readAll();
+```
+
+(*) or not: there is a way to also expose data in "raw" or "untyped" way; more on this in a later Chapter.
