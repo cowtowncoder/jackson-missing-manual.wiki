@@ -9,7 +9,8 @@ will fall on wide-but-not-super-deep category: this is by design. I try to cover
 
 * [Intro: Reading JSON](Chapter-Intro-Read-JSON)
 * [Intro: Writing JSON](Chapter-Intro-Write-JSON)
-* [Intro: Convert Values](Chapter-Intro-ConvertValue)
+* [Intro: Handling Value Sequences](Chapter-Intro-Handling-Value-Sequences)
+* [Intro: Converting Values](Chapter-Intro-ConvertValue)
 * [Intro: Beyond JSON](Chapter-Intro-Beyond-JSON)
 
 (*) nee "Jackson JSON parser"
