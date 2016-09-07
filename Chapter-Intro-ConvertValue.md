@@ -1,6 +1,6 @@
 ## Jackson Manual: Introduction - Convert Values
 
-Aside from the core tasks of reading and writing JSON, Jackson also allows simple conversion of "Structurally compatible" Java Objects.
+Aside from the core tasks of reading and writing JSON, Jackson also allows simple conversion of "structurally compatible" Java Objects.
 
 ### Collections/arrays to Collections/arrays
 
@@ -54,7 +54,7 @@ String json = mapper.writeValueAsString(inputValue);
 T result = mapper.readValue(json, targetType);
 ```
 
-which leads to the "Structurally compatible" statement: two types are `Structurally compatible` if they produce the same or compatible JSON Structure. In simple case of `List` and Java array, JSON serializations would be identical, so conversion works without problems. But the "compatible" part means that all kinds of type coercions that are possible between POJOs and JSON are also allowed: `Number`s can be converted into `String`s (for example), and in certain cases single-element arrays may be coerced into non-array value.
+which leads to the "structurally compatible" definition: two types are `Structurally compatible` if they produce the same or compatible JSON Structure. In simple case of `List` and Java array, JSON serializations would be identical, so conversion works without problems. But the "compatible" part means that all kinds of type coercions that are possible between POJOs and JSON are also allowed: `Number`s can be converted into `String`s (for example), and in certain cases single-element arrays may be coerced into non-array value.
 
 In practice Jackson optimizes value conversions significantly so that there is no actual JSON generation at all; values and structure are kept in memory. But the observed behavior should be very close to that of actual write-as-JSON, read-from-JSON sequence.
 
