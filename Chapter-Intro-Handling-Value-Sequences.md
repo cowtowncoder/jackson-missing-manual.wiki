@@ -32,7 +32,7 @@ look something like:
 
 where each JSON Object value is on its own row (*).
 
-(*) note that Jackson only requires a white-space separator, not necessarily linefeed. However, linefeed has become de-fact standard for this style of value separation
+(*) note that Jackson only requires a white-space separator, not necessarily linefeed. But many other frameworks assume or require linefeed so it has become the de-facto standard separator.
 
 ### Not standard, but widely used
 
