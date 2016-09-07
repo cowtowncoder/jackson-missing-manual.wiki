@@ -7,6 +7,7 @@
 This document (book, wiki page) tries to be the manual you always needed to learn how to make effective use of the tool set known as Jackson Data Processor (*). Due to sheer size of the tool set and problem space it can be used on, manual
 will fall on wide-but-not-super-deep category: this is by design. I try to cover things in enough depth to get you started; and will try not to over-simplify concepts, but at some point it may be necessary dig in alternative documentation -- this is not The Exhaustive and Detailed Reference Manual.
 
+* [Intro: Pre-requisites](Chapter-Intro-Prerequisites)
 * [Intro: Reading JSON](Chapter-Intro-Read-JSON)
 * [Intro: Writing JSON](Chapter-Intro-Write-JSON)
 * [Intro: Handling Value Sequences](Chapter-Intro-Handling-Value-Sequences)
