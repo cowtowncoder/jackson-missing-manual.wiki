@@ -15,10 +15,11 @@ This book covers Jackson major version 2; specifically, it is written with featu
 There are 3 Jackson 2.x core components: they all have `com.fasterxml.jackson.core` as the Maven Group Id;
 their Artifact Ids are:
 
-* `jackson-annotations`: jar that contains annotations that may be used for configuration
-* `jackon-core`: jar that contains streaming reader (`parser`) and writer (`generator`) abstractions, implementations for reading/writing JSON
+* `jackson-annotations`: jar that contains (almost) all annotations that may be used for configuration
+* `jackson-core`: jar that contains streaming reader (`parser`) and writer (`generator`) abstractions, implementations for reading/writing JSON
 * `jackson-databind`: jar that contains data-binding functionality, system that allows reading JSON (and other supported data formats) into Java Objects, and writing Java Objects as JSON
     * depends on `jackson-annotations` and `jackson-core`
+    * contains a small set of additional annotations that rely on datatypes specified in databind package itself
 
 You will need all of these, but it should be enough to add a dependency to `jackson-databind` as it has direct dependency declarations for other two.
 
