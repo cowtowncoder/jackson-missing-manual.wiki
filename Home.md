@@ -18,38 +18,50 @@ will fall on wide-but-not-super-deep category: this is by design. I try to cover
 
 ## 2. Bit of Background
 
-- Start as streaming JSON parser, generator, similar to Stax for Java + XML
-- Add Tree Model, Data-binding
-- Extensibility, Configurability, customizability -> datatype modules, JAX-RS provider
-- Beyond JSON -> dataformat modules
+Jackson has been in active development since early 2008. Although you can use it without knowing anything about its history, some knowledge may help understand its conceptual layering, and relationship to other Java data processing standards. It can also be useful to know how various concepts have evolved over time.
+
+* [Background: origins](Background-Origins) (Start as streaming JSON parser, generator, similar to Stax for Java + XML; add tree model, databinding)
+* [Background: extensibility](Background-Extensibility) (Extensibility, Configurability, customizability -> datatype modules, JAX-RS provider)
+* [Background: beyond JSON](Background-Beyond-JSON) (Beyond JSON: dataformat modules)
 
 ## 3. Processing Models
 
+One fundamental concept with Jackson is its ability to expose JSON content using different models:
+
+* At lowest level a stream (ordered sequence) of tokens, without construction of separate value objects
+* Above streaming level as one of 3 alternate object model views:
+    * As JSON Tree
+    * As arbitrary POJOs
+    * As simple "untyped" JDK Objects (Lists, Maps, wrappers)
+
 ### 3.1 Tree Model (JsonNode)
+
 ### 3.2 POJOs (data-binding / mapping)
+
 ### 3.3 Streaming
+
 ### 3.4 "Untyped" Java objects (Lists, Maps)
 
 ## 4. Main API Objects
 
-### 4.1 Databinding: ObjectMapper and Friends
+### 4.1 Databinding: `ObjectMapper` and Friends
 
 #### 4.1.1 ObjectMapper
 
-- PropertyNamingStrategy?
+- `PropertyNamingStrategy`?
 
 #### 4.1.2 ObjectReader, related
 
-- MappingIterator
+- `MappingIterator`
 
 #### 4.1.3 ObjectWriter, related
 
-- SequenceWriter
+- `SequenceWriter`
 
 #### 4.1.4 JavaType
 
-- TypeFactory
-- TypeReference
+- `TypeFactory`
+- `TypeReference`
 
 ### 4.2 Streaming API: JsonFactory and Friends
 
