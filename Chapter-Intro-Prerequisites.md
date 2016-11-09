@@ -3,13 +3,16 @@
 Jackson is a Java library (or, perhaps, framework) and to use it you need to know how to get
 necessary jars that it consists of, usually by using a build system that knows how to resolve
 and use dependencies, given "coordinates" of the component(s) you need.
+
 This book does not teach you how to do that: there are many, many good tutorials for that purpose.
 Appendix X does list all the necessary coordinates: for now here is the minimum that should be enough
 for examples
 
+This book covers Jackson major version 2; specifically, it is written with feature set of 2.8 in mind.
+
 ### Jackson core components
 
-There are 3 Jackson core components: they all have `com.fasterxml.jackson.core` as the Maven Group Id;
+There are 3 Jackson 2.x core components: they all have `com.fasterxml.jackson.core` as the Maven Group Id;
 their Artifact Ids are:
 
 * `jackson-annotations`: jar that contains annotations that may be used for configuration
