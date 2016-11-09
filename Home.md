@@ -18,7 +18,7 @@ will fall on wide-but-not-super-deep category: this is by design. I try to cover
 
 ## 2. Bit of Background
 
-Jackson has been in active development since early 2008. Although you can use it without knowing anything about its history, some knowledge may help understand its conceptual layering, and relationship to other Java data processing standards. It can also be useful to know how various concepts have evolved over time.
+Jackson has been in active development since early 2007 (see http://www.cowtowncoder.com/blog/archives/2013/08/entry_479.html). Although you can use it without knowing anything about its history, some knowledge may help understand its conceptual layering, and relationship to other Java data processing standards. It can also be useful to know how various concepts have evolved over time.
 
 * [Background: origins](Background-Origins) (Start as streaming JSON parser, generator, similar to Stax for Java + XML; add tree model, databinding)
 * [Background: extensibility](Background-Extensibility) (Extensibility, Configurability, customizability -> datatype modules, JAX-RS provider)
