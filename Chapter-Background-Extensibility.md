@@ -1,1 +1,1 @@
-## Jackson Manual: Background - Origins
+## Jackson Manual: Background - Extensibility
