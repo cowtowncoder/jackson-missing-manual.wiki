@@ -23,7 +23,7 @@ It may also be useful to know how various concepts have evolved over time as des
 
 * [Background: origins](Chapter-Background-Origins)
 * [Background: extensibility](Chapter-Background-Extensibility)
-* [Background: beyond JSON](Chapter-Background-Beyond-JSON) (Beyond JSON: dataformat modules)
+* [Background: beyond JSON](Chapter-Background-Beyond-JSON)
 
 ## 3. Processing Models
 
