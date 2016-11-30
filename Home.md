@@ -34,18 +34,14 @@ The reason for different models is that they offer different trade-offs for conv
 More specifically, Jackson offers 3 major models:
 
 * "Tree Model" in which all JSON values are represent as a tree of `JsonNode` node objects; nodes form a simple type hierarchy
-* "Data-binding" in which incoming JSON is mapped to structurally matching Java Objects (standard JDK types, custom POJOS and any combination thereof) (*)
+* "Data-binding" in which incoming JSON is mapped to structurally matching Java Objects (standard JDK types, custom POJOS and any combination thereof)
+    * Sometimes a variation that only binds to "natural" Java Objects (`List`s, `Map`s, `String`s, `Boolean`s, `Number`s and `null) is called "untyped data-binding". However internally there isn't much difference between this and "full" data-binding so we consider there to be just 3 "canonical" models.
 * "Streaming" in which JSON is expressed as an ordered sequence of low-level JSON tokens (events)
 
-(*) sometimes a variation that only binds to "natural" Java Objects (`List`s, `Map`s, `String`s, `Boolean`s, `Number`s and `null) is called "untyped data-binding" -- if so, we could say there are 4 models. However, internally there isn't much difference between this and "full" data-binding
-
-### 3.1 Tree Model (JsonNode)
-
-### 3.2 POJOs (data-binding / mapping)
-
-### 3.3 Streaming
-
-### 3.4 "Untyped" Java objects (Lists, Maps)
+* [Processing Model: Tree Model](Processing-Models-Tree-Model]
+* [Processing Model: Data-Binding (full)](Processing-Models-Data-Binding)
+* [Processing Model: Data-binding (simple)](Processing-Models-Untyped-Binding)
+* [Processing Model: Streaming](Processing-Models-Streaming)
 
 ## 4. Main API Objects
 
