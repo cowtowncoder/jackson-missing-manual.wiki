@@ -20,9 +20,9 @@ will fall on wide-but-not-super-deep category: this is by design. I try to cover
 
 Jackson has been in active development since early 2007 (see http://www.cowtowncoder.com/blog/archives/2013/08/entry_479.html). Although you can use it without knowing anything about its history, some knowledge may help understand its conceptual layering, and relationship to other Java data processing standards. It can also be useful to know how various concepts have evolved over time.
 
-* [Background: origins](Background-Origins) (Start as streaming JSON parser, generator, similar to Stax for Java + XML; add tree model, databinding)
-* [Background: extensibility](Background-Extensibility) (Extensibility, Configurability, customizability -> datatype modules, JAX-RS provider)
-* [Background: beyond JSON](Background-Beyond-JSON) (Beyond JSON: dataformat modules)
+* [Background: origins](Chapter-Background-Origins) (Start as streaming JSON parser, generator, similar to Stax for Java + XML; add tree model, databinding)
+* [Background: extensibility](Chapter-Background-Extensibility) (Extensibility, Configurability, customizability -> datatype modules, JAX-RS provider)
+* [Background: beyond JSON](Chapter-Background-Beyond-JSON) (Beyond JSON: dataformat modules)
 
 ## 3. Processing Models
 
@@ -38,10 +38,10 @@ More specifically, Jackson offers 3 major models:
     * Sometimes a variation that only binds to "natural" Java Objects (`List`s, `Map`s, `String`s, `Boolean`s, `Number`s and `null) is called "untyped data-binding". However internally there isn't much difference between this and "full" data-binding so we consider there to be just 3 "canonical" models.
 * "Streaming" in which JSON is expressed as an ordered sequence of low-level JSON tokens (events)
 
-* [Processing Model: Tree Model](Processing-Models-Tree-Model)
-* [Processing Model: Data-Binding (full)](Processing-Models-Data-Binding)
-* [Processing Model: Data-binding (simple)](Processing-Models-Untyped-Binding)
-* [Processing Model: Streaming](Processing-Models-Streaming)
+* [Processing Model: Tree Model](Chapter-Processing-Models-Tree-Model)
+* [Processing Model: Data-Binding (full)](Chapter-Processing-Models-Data-Binding)
+* [Processing Model: Data-binding (simple)](Chapter-Processing-Models-Untyped-Binding)
+* [Processing Model: Streaming](Chapter-Processing-Models-Streaming)
 
 ## 4. Main API Objects
 
