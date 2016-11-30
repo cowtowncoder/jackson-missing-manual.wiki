@@ -26,13 +26,18 @@ Jackson has been in active development since early 2007 (see http://www.cowtownc
 
 ## 3. Processing Models
 
-One fundamental concept with Jackson is its ability to expose JSON content using different models:
+Many JSON libraries offer just a single method of processing JSON content: for example, the original Java org.json reference implementation (https://github.com/stleary/JSON-java) only offers a tree representation, similar to
+to Document Object Model (DOM) view of XML content. Other libraries expose expose JSON content by binding it to Java objects; and yet others offer streaming-only model, similar to SAX API used with XML.
 
-* At lowest level a stream (ordered sequence) of tokens, without construction of separate value objects
-* Above streaming level as one of 3 alternate object model views:
-    * As JSON Tree
-    * As arbitrary POJOs
-    * As simple "untyped" JDK Objects (Lists, Maps, wrappers)
+The reason for different models is that they offer different trade-offs for convenience and performance, and some models work better for certain kinds of use cases. Since there are valid reasons for different models, Jackson offers multiple models that can be used independently (use one you prefer) but that also interoperate seamlessly: you can use any combination and transform between models.
+
+More specifically, Jackson offers 3 major models:
+
+* "Tree Model" in which all JSON values are represent as a tree of `JsonNode` node objects; nodes form a simple type hierarchy
+* "Data-binding" in which incoming JSON is mapped to structurally matching Java Objects (standard JDK types, custom POJOS and any combination thereof) (*)
+* "Streaming" in which JSON is expressed as an ordered sequence of low-level JSON tokens (events)
+
+(*) sometimes a variation that only binds to "natural" Java Objects (`List`s, `Map`s, `String`s, `Boolean`s, `Number`s and `null) is called "untyped data-binding" -- if so, we could say there are 4 models. However, internally there isn't much difference between this and "full" data-binding
 
 ### 3.1 Tree Model (JsonNode)
 
