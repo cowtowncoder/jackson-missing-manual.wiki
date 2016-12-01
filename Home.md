@@ -39,6 +39,8 @@ More specifically, Jackson offers 3 major models:
     * Sometimes a variation that only binds to "natural" Java Objects (`List`s, `Map`s, `String`s, `Boolean`s, `Number`s and `null) is called "untyped data-binding". However internally there isn't much difference between this and "full" data-binding so we consider there to be just 3 "canonical" models.
 * "Streaming" in which JSON is expressed as an ordered sequence of low-level JSON tokens (events)
 
+We will cover models in this order as it tends to be the most intuitive order for new users:
+
 * [Processing Model: Tree Model](Chapter-Processing-Models-Tree-Model)
 * [Processing Model: Data-Binding (full)](Chapter-Processing-Models-Data-Binding)
 * [Processing Model: Data-binding (simple)](Chapter-Processing-Models-Untyped-Binding)
