@@ -31,7 +31,7 @@ Maven Central to add to classpath locally).
 ### Version used
 
 Although most examples work with any Jackson 2.x version, book was written specifically against
-Jackson 2.7.7. Any later version will also work fine.
+Jackson 2.8.5. Any later version will also work fine.
 
 ### Extension components
 
