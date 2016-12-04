@@ -29,7 +29,7 @@ This chapter covers the history briefly, and explains some of the insights gaine
 
 Many JSON libraries offer just a single method of processing JSON content, but there are 3 canonical processing models. Jackson supports all these models, and they can be used independently but also integrate nicely so that you can mix and match processing models to suit your needs.
 
-Processing model support is explained in:
+This chapter explains major models and how Jackson supports them:
 
 * [Processing Model: Tree Model](Chapter-Processing-Models-Tree-Model)
 * [Processing Model: Data-Binding (full)](Chapter-Processing-Models-Data-Binding)
