@@ -1,19 +1,22 @@
 ## Jackson Manual: Introduction - Pre-requisites
 
-Jackson is a Java library (or, perhaps, framework) and to use it you need to know how to get
+### Assumed background knowledge: JSON, Java development
+
+First of all, it is assumed that you are familiar with JSON data interchange format, as reading and writing
+JSON is the most common use case for Jackson. 
+Second, since Jackson is a Java library (or, perhaps, framework) and familiarity with general Java usage is
+also assumed.
+
+To use a Java library like Jackson you need to know how to get
 necessary jars that it consists of, usually by using a build system that knows how to resolve
 and use dependencies, given "coordinates" of the component(s) you need.
-
 This book does not teach you how to do that: there are many, many good tutorials for that purpose.
-Appendix X does list all the necessary coordinates: for now here is the minimum that should be enough
-for examples
+
+### Needed: Jackson core components
 
 This book covers Jackson major version 2; specifically, it is written with feature set of 2.8 in mind.
 
-### Jackson core components
-
-There are 3 Jackson 2.x core components: they all have `com.fasterxml.jackson.core` as the Maven Group Id;
-their Artifact Ids are:
+To use Jackson you usually need 3 Jackson core components. These core components have `com.fasterxml.jackson.core` as the Maven Group Id; and their Artifact Ids are:
 
 * `jackson-annotations`: jar that contains (almost) all annotations that may be used for configuration
 * `jackson-core`: jar that contains streaming reader (`parser`) and writer (`generator`) abstractions, implementations for reading/writing JSON
@@ -31,7 +34,7 @@ Maven Central to add to classpath locally).
 ### Version used
 
 Although most examples work with any Jackson 2.x version, book was written specifically against
-Jackson 2.8.5. Any later version will also work fine.
+Jackson `2.8.0`. Any later version will also work fine.
 
 ### Extension components
 
