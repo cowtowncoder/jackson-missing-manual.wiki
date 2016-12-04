@@ -30,6 +30,53 @@ JsonNode userNode = mapper.readTree(new File("customer.json"));
 we would get following logical Tree Model instance:
 
 ```
+[Diagram of resulting Tree]
 ```
 
+### Basics of `JsonNode` (General)
 
+* Singly-linked (parent to child) tree, no parent linkage
+* (Scalar) Value nodes immutable; structured nodes (Object, Array) mutable
+* `JsonNode` has read-access (traversal, scalar value access); for modifications need to cast
+
+[Simplified JsonNode class diagram -- excluding some]
+
+[Brief discussion on `MissingNode`?]
+
+#### Basics: Creating Trees
+
+Briefly covered in Introduction. Three main ways to get a `JsonNode`.
+API accessed via `ObjectMapper`, `ObjectReader` (covered in detail later on):
+
+* `readTree()`
+* `createObjectNode()` / `createArrayNode()`
+* `valueAsTree()` (specialization of `convertValue()`)
+
+#### Basics: Accessing data
+
+* Simple traversal: `get` / `path` / `with`
+* Path with `JsonPointer`, from any node (can create `MissingNode`)
+* To access contained values:
+    * `asXxx()` (coercion), `isXxx()`
+    * `iterator()` for child nodes of Arrays, Objects
+    * `fields()` / `fieldName()` for Object properties
+
+#### Basics: Modifying trees
+
+* Must cast to `ObjectNode` / `ArrayNode`
+* `ObjectNode`:
+    * `put(name, value)`, `set()` / `replace()` / `remove(key)`, `size()`, `without()`
+* `ArrayNode`:
+    * `add(value)` / `insert() / `set()` / `remove()`
+
+#### Misc: Other operations
+
+Conversions:
+
+* `treeToValue()`: from Tree to Databinding
+* `treeAsTokens()`: from Tree to Streaming input
+
+Equality comparisons:
+
+* Default works as expected: can add custom comparators
+* Custom tree models using `JsonNodeFactory`
