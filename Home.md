@@ -25,7 +25,7 @@ This chapter covers the history briefly, and explains some of the insights gaine
 * [Background: extensibility](Chapter-Background-Extensibility)
 * [Background: beyond JSON](Chapter-Background-Beyond-JSON)
 
-## 3. Processing Models
+## 3. [Processing Models](Chapter-Processing-Models)
 
 Many JSON libraries offer just a single method of processing JSON content: for example, the original Java org.json reference implementation (https://github.com/stleary/JSON-java) only offers a tree representation, similar to
 to Document Object Model (DOM) view of XML content. Other libraries expose JSON content by binding it to Java objects; and yet others offer streaming-only model, similar to SAX API used with XML.
