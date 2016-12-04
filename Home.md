@@ -27,19 +27,9 @@ This chapter covers the history briefly, and explains some of the insights gaine
 
 ## 3. [Processing Models](Chapter-Processing-Models)
 
-Many JSON libraries offer just a single method of processing JSON content: for example, the original Java org.json reference implementation (https://github.com/stleary/JSON-java) only offers a tree representation, similar to
-to Document Object Model (DOM) view of XML content. Other libraries expose JSON content by binding it to Java objects; and yet others offer streaming-only model, similar to SAX API used with XML.
+Many JSON libraries offer just a single method of processing JSON content, but there are 3 canonical processing models. Jackson supports all these models, and they can be used independently but also integrate nicely so that you can mix and match processing models to suit your needs.
 
-The reason for different models is that they offer different trade-offs for convenience and performance, and some models work better for certain kinds of use cases. Since there are valid reasons for different models, Jackson offers multiple models that can be used independently (use one you prefer) but that also interoperate seamlessly: you can use any combination and transform between models.
-
-More specifically, Jackson offers 3 major models:
-
-* "Tree Model" in which all JSON values are represent as a tree of `JsonNode` node objects; nodes form a simple type hierarchy
-* "Data-binding" in which incoming JSON is mapped to structurally matching Java Objects (standard JDK types, custom POJOS and any combination thereof)
-    * Sometimes a variation that only binds to "natural" Java Objects (`List`s, `Map`s, `String`s, `Boolean`s, `Number`s and `null) is called "untyped data-binding". However internally there isn't much difference between this and "full" data-binding so we consider there to be just 3 "canonical" models.
-* "Streaming" in which JSON is expressed as an ordered sequence of low-level JSON tokens (events)
-
-We will cover models in this order as it tends to be the most intuitive order for new users:
+Processing model support is explained in:
 
 * [Processing Model: Tree Model](Chapter-Processing-Models-Tree-Model)
 * [Processing Model: Data-Binding (full)](Chapter-Processing-Models-Data-Binding)
