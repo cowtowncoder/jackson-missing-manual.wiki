@@ -18,14 +18,3 @@ extensive commentary.
 ### [Conversions](Chapter-Intro-ConvertValue)
 
 ### [Beyond JSON](Chapter-Intro-Beyond-JSON)
-
-
-#### Read JSON as POJO
-
-Having 
-
-- Read, write JSON, from File, into File, as text, byte[], convert to Map
-- Read JSON as JsonNode, use JsonPointer
-- Write XML
-- Read Avro, convert to Map
-
