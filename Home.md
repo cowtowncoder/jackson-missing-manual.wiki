@@ -36,52 +36,61 @@ This chapter explains major models and how Jackson supports them:
 * [Processing Model: Data-binding (simple)](Chapter-Processing-Models-Untyped-Binding)
 * [Processing Model: Streaming](Chapter-Processing-Models-Streaming)
 
-## 4. Main API Objects
+## 4. [Main API Objects](Chapter-API-Objects)
+
+We already briefly use Jackson API in the Introduction, to perform common JSON processing tasks: reading and writing JSON, as well as doing some simple conversions.
+This chapter goes over main structure of API and overviews main entities you will work with.
 
 ### 4.1 Databinding: `ObjectMapper` and Friends
 
-#### 4.1.1 ObjectMapper
+#### [ObjectMapper](Chapter-API-Databind-ObjectMapper)
 
 - `PropertyNamingStrategy`?
 
-#### 4.1.2 ObjectReader, related
+#### [ObjectReader](Chapter-API-Databind-ObjectReader) (and related)
 
 - `MappingIterator`
 
-#### 4.1.3 ObjectWriter, related
-
+#### [ObjectWriter](Chapter-API-Databind-ObjectWriter) (and related)
 - `SequenceWriter`
 
-#### 4.1.4 JavaType
+#### [JavaType](Chapter-API-Databind-JavaType] (and related)
 
 - `TypeFactory`
 - `TypeReference`
 
-### 4.2 Streaming API: JsonFactory and Friends
+### 4.2 Streaming API: `JsonFactory` and Friends
 
-#### 4.2.1 JsonFactory
-#### 4.2.2 JsonParser
-#### 4.2.3 JsonGenerator
-#### 4.2.4 Delegates: JsonParserDelegate, JsonGeneratorDelegate
-#### 4.2.5 FormatSchema
-#### 4.2.6 PrettyPrinter
-#### 4.2.7 JsonPointer
+#### [JsonFactory](Chapter-API-Streaming-JsonFactory)
+#### [JsonParser](Chapter-API-Streaming-JsonParser)
+#### [JsonGenerator](Chapter-API-Streaming-JsonGenerator)
+#### [JsonParserDelegate, JsonGeneratorDelegate](Chapter-API-Streaming-Delegates)
+#### [FormatSchema](Chapter-API-Streaming-FormatSchema)
+#### [PrettyPrinter](Chapter-API-Streaming-PrettyPrinter)
+#### [JsonPointer](Chapter-API-Streaming-JsonPointer)
 
-### 4.3 Context objects
+### 4.3 TreeModel: `JsonNode` and Friends
 
-#### 4.3.1 DeserializationContext
+#### [JsonNode](Chapter-API-TreeModel-JsonNode)
+#### [JsonNodeFactory](Chapter-API-TreeModel-JsonNodeFactory)
 
-#### 4.3.2 SerializerProvider
+### 4.4 Databinding: Context objects
 
-#### 4.3.3 JsonStreamContext
+#### [DeserializationContext](Chapter-API-Context-DeserializationContext)
+
+#### [SerializerProvider](Chapter-API-Context-SerializerProvider)
+
+#### [JsonStreamContext](Chapter-API-Context-JsonStreamContext)
 
 Access to current type, parent context, current mapped value
 
-#### 4.3.4 ObjectCodec
+#### [ObjectCodec](Chapter-API-Context-ObjectCodec)
 
 Barebones interface for callbacks to ObjectMapper, -Reader and -Writer
 
-### 4.4 Misc other
+### 4.5 Misc other
+
+#### [TokenBuffer](Chapter-API-Misc-TokenBuffer)
 
 - TokenBuffer for efficient buffering, used internally for buffering, conversions
 
