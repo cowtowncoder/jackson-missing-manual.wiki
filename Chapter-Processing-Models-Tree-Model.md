@@ -29,9 +29,7 @@ JsonNode userNode = mapper.readTree(new File("customer.json"));
 
 we would get following logical Tree Model instance:
 
-```
-[Diagram of resulting Tree]
-```
+![Diagram of sample JSON Tree](http://cowtowncoder.github.io/jackson-missing-manual/diagrams/Tree-model-example.svg)
 
 ### Basics of `JsonNode` (General)
 
